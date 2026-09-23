@@ -1,0 +1,11 @@
+post_id,text,label,clean_text
+101,Congratulations! You won $1000 cash. Claim now!,spam,congratulations you won  cash claim now
+102,"Hey, are we still meeting today at 5 PM?",ham,hey are we still meeting today at  pm
+103,URGENT! Your bank account needs verification.,spam,urgent your bank account needs verification
+104,Please submit your project assignment by tonight.,ham,please submit your project assignment by tonight
+105,Free entry to win a brand new car! Reply YES.,spam,free entry to win a brand new car reply yes
+106,Can you share the notes for yesterday's class?,ham,can you share the notes for yesterdays class
+107,WINNER! You have been selected for a free trip.,spam,winner you have been selected for a free trip
+108,Call me once you reach home.,ham,call me once you reach home
+109,Get cheap loans instantly with 0% interest!,spam,get cheap loans instantly with  interest
+110,Let's catch up over coffee this weekend.,ham,lets catch up over coffee this weekend
