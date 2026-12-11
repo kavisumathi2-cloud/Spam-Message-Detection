@@ -2,8 +2,8 @@ import joblib
 import streamlit as st
 
 # Load model and vectorizer
-model = joblib.load('outputs/spam_model.pkl')
-vectorizer = joblib.load('outputs/vectorizer.pkl')
+model = joblib.load('spam_model.pkl')
+vectorizer = joblib.load('vectorizer.pkl')
 
 st.title('📩 Spam Message Detection App')
 st.write(

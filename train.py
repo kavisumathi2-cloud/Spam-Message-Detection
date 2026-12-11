@@ -15,7 +15,7 @@ from sklearn.pipeline import Pipeline
 from text_utils import clean_text
 
 # 1. Load data and remove duplicate messages
-df = pd.read_csv("data/sms.tsv", sep="\t", names=["label", "text"], quoting=csv.QUOTE_NONE)
+df = pd.read_csv("sms.tsv", sep="\t", names=["label", "text"], quoting=csv.QUOTE_NONE)
 print("Raw rows:", len(df))
 df = df.drop_duplicates(subset="text")
 print("After removing duplicates:", len(df))
@@ -49,18 +49,18 @@ print(classification_report(y_test, pred, digits=3))
 print("Spam F1:", round(f1_score(y_test, pred, pos_label="spam"), 3))
 
 # 5. Save model, vectorizer and charts
-joblib.dump(best.named_steps["model"], "outputs/spam_model.pkl")
-joblib.dump(best.named_steps["tfidf"], "outputs/vectorizer.pkl")
+joblib.dump(best.named_steps["model"], "spam_model.pkl")
+joblib.dump(best.named_steps["tfidf"], "vectorizer.pkl")
 
 ConfusionMatrixDisplay.from_predictions(y_test, pred)
 plt.title(f"Confusion matrix - {best_name}")
-plt.savefig("outputs/confusion_matrix.png", bbox_inches="tight")
+plt.savefig("confusion_matrix.png", bbox_inches="tight")
 plt.close()
 
 df["label"].value_counts().plot(kind="bar")
 plt.title("Spam vs Ham message count")
-plt.savefig("outputs/spam_distribution.png", bbox_inches="tight")
+plt.savefig("spam_distribution.png", bbox_inches="tight")
 
 # 6. Error analysis: save wrong predictions
 errors = pd.DataFrame({"text": X_test, "actual": y_test, "predicted": pred})
-errors[errors.actual != errors.predicted].to_csv("outputs/errors.csv", index=False)
+errors[errors.actual != errors.predicted].to_csv("errors.csv", index=False)
